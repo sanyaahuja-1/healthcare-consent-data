@@ -1,0 +1,7 @@
+from fastapi import APIRouter
+from .consent import router as consent_router
+from .health import router as health_router
+
+router = APIRouter()
+router.include_router(health_router, prefix="/health", tags=["health"])
+router.include_router(consent_router, prefix="/consents", tags=["consents"])
